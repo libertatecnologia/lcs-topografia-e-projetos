@@ -1,0 +1,54 @@
+.consentimento:not([hidden]) {
+ position: fixed;
+ z-index: 7;
+ left: max(14px, env(safe-area-inset-left));
+ bottom: max(18px, env(safe-area-inset-bottom));
+ display: grid;
+ grid-template-columns: minmax(0,1fr) auto;
+ align-items: center;
+ gap: 14px 22px;
+ width: min(680px, calc(100vw - 172px));
+ box-sizing: border-box;
+ padding: 18px 22px;
+ color: var(--texto, #25313a);
+ background-color: var(--papel, #fffefa);
+ background-image: linear-gradient(to right, var(--grade-lcs, #48596615) 1px, transparent 1px),
+                   linear-gradient(to bottom, var(--grade-lcs, #48596615) 1px, transparent 1px);
+ background-size: 26px 26px;
+ border: 1px solid var(--linha-lcs, #d8d6ca);
+ border-top: 3px solid var(--acento-lcs, #8b4125);
+ border-radius: 5px;
+ box-shadow: 0 8px 28px #18272724;
+ font-size: 14px;
+ line-height: 1.45;
+}
+.consentimento p { margin: 0; }
+.consentimento p + p { margin-top: 3px; }
+.consentimento p strong { font-size: 16px; }
+.consentimento-acoes { display: grid; grid-template-columns: repeat(2, minmax(110px,1fr)); gap: 9px; }
+.consentimento button, .consentimento-preferencias {
+ cursor: pointer;
+ min-height: 46px;
+ padding: 8px 14px;
+ border: 1px solid var(--texto, #25313a);
+ border-radius: 4px;
+ color: var(--texto, #25313a);
+ background: var(--papel, #fffefa);
+ font: inherit;
+ font-weight: 750;
+}
+.consentimento button[data-resposta="sim"] { background: var(--texto, #25313a); color: #fff; }
+.consentimento button[data-resposta="nao"]:hover { background: var(--fundo, #f7f6f0); }
+.consentimento button[data-resposta="sim"]:hover { background: #414f58; }
+.consentimento button:focus-visible, .consentimento-preferencias:focus-visible { outline: 2px solid var(--acento-lcs, #8b4125); outline-offset: 2px; }
+.consentimento-preferencias { display: block; margin: 0 auto 8px; }
+@media (max-width: 760px) {
+ .consentimento:not([hidden]) {
+  bottom: max(80px, calc(env(safe-area-inset-bottom) + 66px));
+  width: calc(100vw - 28px);
+  grid-template-columns: minmax(0,1fr);
+  padding: 13px 15px 14px;
+  gap: 10px;
+ }
+ .consentimento-acoes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
